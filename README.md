@@ -162,8 +162,10 @@ How the images above were produced, and what didn't match:
   minus signs in "−1.1%" and "−0.4 pt", which the PDF draws from the Symbol
   font, which Figma doesn't have.
 - **Perceptual, 200 dpi, 8/255 threshold: 96.8% of the page.** Per region,
-  curved shapes rebuilt from donors average 96.9%; text averages 53.5%, a number
-  that says little about text, as the font-size story above shows.
+  curved shapes rebuilt from donors average 96.9%; text averages 53.5%. That
+  number is expected and says little about text: two rasterizers rarely agree
+  on anti-aliased glyph edges pixel for pixel. Text is checked by the
+  structural diff (content, font, size), as the font-size story above shows.
 
 ## How it was built
 
