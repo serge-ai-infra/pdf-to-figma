@@ -171,6 +171,11 @@ own test suite; `scripts/verify-regression.sh` runs all of it. CI runs that
 script, a smoke run of the demo PDF through every stage that doesn't need Figma
 (`scripts/smoke-demo.sh`), and a gitleaks scan of the full history.
 
+This repository's history starts at the public release. The project was
+developed from August to October 2026 in a private repository whose history
+included the third-party documents it was measured against, so that history
+was not published.
+
 ---
 
 ## Usage
