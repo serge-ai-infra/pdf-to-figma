@@ -235,7 +235,7 @@ through the same tools for a single document.
 
 ### Requirements
 
-- Node 20+ (Figma plugin, emitter)
+- Node 22+ (Figma plugin, emitter)
 - Python 3.12+ (extraction, rendering, comparison)
 - [poppler](https://poppler.freedesktop.org/) (`pdfinfo`, `pdffonts`,
   `pdftocairo`, `pdftoppm`) — `brew install poppler`
