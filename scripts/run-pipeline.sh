@@ -27,8 +27,11 @@ OUTDIR="${2:-work/pipeline}"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT="$(dirname "$SCRIPT_DIR")"
 
-# pdf2figma: prefer PATH, fall back to the venv the README's Install section sets up.
-if command -v pdf2figma >/dev/null 2>&1; then
+# pdf2figma: next to $PYTHON if that is set, else PATH, else the venv the
+# README's Install section sets up.
+if [ -n "${PYTHON:-}" ] && [ -x "$(dirname "$(command -v "$PYTHON")")/pdf2figma" ]; then
+    PDF2FIGMA="$(dirname "$(command -v "$PYTHON")")/pdf2figma"
+elif command -v pdf2figma >/dev/null 2>&1; then
     PDF2FIGMA="pdf2figma"
 elif [ -x "$ROOT/.venv/bin/pdf2figma" ]; then
     PDF2FIGMA="$ROOT/.venv/bin/pdf2figma"

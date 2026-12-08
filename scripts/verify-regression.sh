@@ -20,8 +20,21 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT="$(dirname "$SCRIPT_DIR")"
 cd "$ROOT"
 
-PYTHON=".venv/bin/python"
-[ -x "$PYTHON" ] || { echo "error: $PYTHON not found. See README.md's Install section." >&2; exit 1; }
+# Python: $PYTHON if set, else the venv the README's Install section sets up,
+# else python3 on PATH, as long as pdf2figma is installed in it.
+if [ -z "${PYTHON:-}" ]; then
+    if [ -x .venv/bin/python ]; then
+        PYTHON=".venv/bin/python"
+    else
+        PYTHON="python3"
+    fi
+fi
+"$PYTHON" -c 'import pdf2figma' 2>/dev/null || {
+    echo "error: no Python with pdf2figma installed (tried: $PYTHON)." >&2
+    echo "Set PYTHON=/path/to/python, or see README.md's Install section." >&2
+    exit 1
+}
+export PYTHON
 
 command -v node >/dev/null 2>&1 || { echo "error: node not found." >&2; exit 1; }
 
@@ -29,10 +42,10 @@ echo "-- python: pytest --" >&2
 "$PYTHON" -m pytest -q
 
 echo "-- python: ruff --" >&2
-".venv/bin/ruff" check src tests
+"$PYTHON" -m ruff check src tests
 
 echo "-- python: mypy --strict --" >&2
-".venv/bin/mypy"
+"$PYTHON" -m mypy
 
 echo "-- emitter: npm test (runs tsc first) --" >&2
 ( cd emitter && npm test --silent )
